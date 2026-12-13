@@ -16,6 +16,7 @@ Las hace [KOD](https://usekod.com), y sirven igual aunque no uses KOD.
 | [Stock e inventario](stock-inventario/) | Controlar existencias, reponer a tiempo y avisar faltantes. Próximamente. |
 | [Resolución de conflictos](conflictos/) | Reclamos, desacuerdos, clientes molestos y pedidos fuera de lo acordado. |
 | [Legales](legales/) | Contratos y temas legales, siempre con revisión de un profesional. Próximamente. |
+| [Sitios web](sitios/) | Armar la estructura de un sitio web en KOD: tipos de contenido, campos y reglas, sin empezar de cero. |
 
 Cada área trae una **guía base** (cómo trabajar bien en esa área aunque no haya una ficha puntual) y sus **fichas**, una por situación concreta.
 
