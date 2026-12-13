@@ -43,6 +43,11 @@
       "name": "kod-legales",
       "source": "./legales",
       "description": "Contratos y temas legales, siempre con revisión de un profesional. Próximamente."
+    },
+    {
+      "name": "kod-sitios",
+      "source": "./sitios",
+      "description": "Armar la estructura de un sitio web en KOD: tipos de contenido, campos y reglas, sin empezar de cero."
     }
   ]
 }

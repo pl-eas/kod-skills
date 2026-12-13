@@ -1,0 +1,9 @@
+{
+  "name": "kod-sitios",
+  "description": "Armar la estructura de un sitio web en KOD: tipos de contenido, campos y reglas, sin empezar de cero.",
+  "version": "0.1.0",
+  "author": {
+    "name": "PL E.A.S."
+  },
+  "license": "MIT"
+}
