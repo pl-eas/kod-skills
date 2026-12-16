@@ -48,6 +48,11 @@
       "name": "kod-sitios",
       "source": "./sitios",
       "description": "Armar la estructura de un sitio web en KOD: tipos de contenido, campos y reglas, sin empezar de cero."
+    },
+    {
+      "name": "kod-documentos",
+      "source": "./documentos",
+      "description": "Documentos para clientes con el diseño de tu espacio en KOD: membrete, logo, colores, encabezado y pie."
     }
   ]
 }
