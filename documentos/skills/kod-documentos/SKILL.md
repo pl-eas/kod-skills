@@ -7,6 +7,12 @@ description: Hacer documentos para clientes (informe, revisión, procedimiento, 
 
 Cuando la persona tiene KOD conectado, sus documentos ya tienen un diseño: el membrete con su logo y sus datos legales, sus colores, el encabezado y el pie con referencia, versión y número de página. Tu trabajo es escribir y ordenar el **contenido**. El diseño lo pone KOD.
 
+## Antes de escribir: las reglas vigentes
+
+Si el espacio guarda procedimientos, controladores o políticas en KOD (Ajustes › Documentos), léelos primero con `get_document_rules` y el `type` del documento. Son la versión vigente, siempre al día: no uses copias guardadas en el chat, en un proyecto ni en esta ficha. Sigue cada regla al pie de la letra (secciones en orden, forma del código, tabla de control, responsables que hay que nombrar). Si no hay reglas o la herramienta dice que no están activas, sigue sin ellas.
+
+Para comprobar el contenido antes de dibujarlo, `review_document` recibe lo mismo que `create_branded_document` y responde qué falta. `create_branded_document` también trae esa revisión en `review`: si dice `issues`, corrige lo que falta y manda la versión siguiente.
+
 ## La regla
 
 - Pide el documento a KOD con `create_branded_document`. No armes el PDF, la imagen, el HTML ni el Word por tu cuenta, aunque puedas.
@@ -17,11 +23,11 @@ Cuando la persona tiene KOD conectado, sus documentos ya tienen un diseño: el m
 ## Cómo se llama
 
 - Con el MCP de KOD completo: herramienta `create_branded_document`.
-- Con el MCP de KOD de pocas herramientas: `edit_documents` con `action: "create_branded_document"` y el contenido en `input`.
+- Con el MCP de KOD de pocas herramientas: `edit_documents` con `action: "create_branded_document"` y el contenido en `input`; las reglas con `read_documents` y `action: "get_document_rules"`.
 - Por REST: `POST /api/v1/branded-documents` con el mismo contenido.
 - En KOD, Kody lo prepara y la persona lo confirma con un toque.
 
-Necesita permiso para editar propuestas (`proposals:write`). No envía nada a nadie: para enviarlo, la persona lo adjunta o lo manda después.
+Necesita permiso para escribir documentos (`documents:write`, o `proposals:write` en conexiones anteriores). No envía nada a nadie: para enviarlo, la persona lo adjunta o lo manda después.
 
 ## Cómo ordenar el contenido
 
@@ -37,9 +43,11 @@ Necesita permiso para editar propuestas (`proposals:write`). No envía nada a na
 5. **Procedimientos:** `control` con código, versión, vigencia, responsable y quién aprueba. Las secciones se numeran solas.
 6. **Cartas:** `letter` con destinatario, saludo, cierre y quién firma.
 
-## Versiones
+## Versiones y aprobación
 
-La respuesta trae `documentId`. Para corregir el mismo documento, manda el contenido completo otra vez con ese `documentId`: si cambió, KOD lo guarda como la versión siguiente (v2, v3…) y el pie lo dice. Sin `documentId`, es un documento nuevo.
+La respuesta trae `documentId`. Para corregir el mismo documento, manda el contenido completo otra vez con ese `documentId`: si cambió, KOD lo guarda como la versión siguiente (v2, v3…) y el pie lo dice. Sin `documentId`, es un documento nuevo. Así hay un solo documento principal con sus versiones, guardado en KOD.
+
+Cada versión queda esperando aprobación de una persona en KOD. Con `get_document_status` y el `documentId` ves si está aprobada o si pidieron cambios, con la nota de qué cambiar: aplica esos cambios y manda la versión siguiente. Tú no apruebas: aprueba una persona. Treinta días después de aprobar, KOD borra las versiones anteriores y deja la aprobada.
 
 ## Ejemplo
 
