@@ -47,7 +47,7 @@ Necesita permiso para escribir documentos (`documents:write`, o `proposals:write
 
 La respuesta trae `documentId`. Para corregir el mismo documento, manda el contenido completo otra vez con ese `documentId`: si cambió, KOD lo guarda como la versión siguiente (v2, v3…) y el pie lo dice. Sin `documentId`, es un documento nuevo. Así hay un solo documento principal con sus versiones, guardado en KOD.
 
-Cada versión queda esperando aprobación de una persona en KOD. Con `get_document_status` y el `documentId` ves si está aprobada o si pidieron cambios, con la nota de qué cambiar: aplica esos cambios y manda la versión siguiente. Tú no apruebas: aprueba una persona. Treinta días después de aprobar, KOD borra las versiones anteriores y deja la aprobada.
+Cada versión queda esperando aprobación de una persona en KOD. Con `get_document_status` y el `documentId` ves si está aprobada o si pidieron cambios, con la nota de qué cambiar: aplica esos cambios y manda la versión siguiente. Tú no apruebas: aprueba una persona. Las versiones aprobadas antes quedan en el historial con su fecha; treinta días después de aprobar, KOD borra los borradores intermedios.
 
 ## Ejemplo
 
