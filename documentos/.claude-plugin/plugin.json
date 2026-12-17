@@ -1,6 +1,6 @@
 {
   "name": "kod-documentos",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Documentos para clientes (informes, revisiones, procedimientos, cartas) con el diseño de tu espacio en KOD: membrete, logo, colores, encabezado y pie.",
   "author": { "name": "PL E.A.S." },
   "license": "MIT"
