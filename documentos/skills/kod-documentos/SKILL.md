@@ -56,8 +56,9 @@ Solo cuando la persona lo pide («probá el procedimiento con un caso», «subí
 - `get_document_rules` trae, con cada regla, `examples` (documentos que la gente aprobó: escribe como ellos) y `avoid` (por qué descartaron otros: no lo repitas).
 - Para probar una regla con un caso, escribe tú el documento siguiendo la regla y mándalo con `test_document_rule` (`code`, `request` con el caso, `content` con el documento). KOD lo revisa contra la regla y lo deja en el historial de pruebas, sin créditos. Si la persona prefiere que lo escriba KOD, manda solo `request` (y `model` si eligió una IA).
 - Si la persona ya dijo si está bien o mal, agrega `verdict` (`approve` o `discard`) y en `note` por qué. Así se cargan muchos ejemplos buenos y malos: hasta 100 casos por regla.
-- Con `list_document_rule_tests` ves el historial. Una persona aprueba o descarta con `decide_document_rule_test`; tú no decides por ella.
-- Con al menos 10 pruebas juzgadas, `improve_document_rule` reescribe la regla a partir de ellas y la guarda como borrador. Después `test_document_rule` con `version` y `rerun: true` muestra si el borrador sale mejor; la persona decide si lo hace vigente.
+- Con `list_document_rule_tests` ves el historial. Una persona aprueba o descarta con `decide_document_rule_test`; tú no decides por ella. Si un ejemplo ya aprobado no le sirve, se descarta igual, con el motivo.
+- Lo que se probó con otro texto (`instructions`) no cuenta como ejemplo de la regla: si ese texto salió mejor, guárdalo como versión nueva con `save_document_rule`.
+- Con al menos 10 pruebas juzgadas, `improve_document_rule` reescribe la regla a partir de ellas y la guarda como borrador. Después `test_document_rule` con `version` y `rerun: true` muestra si el borrador sale mejor; la persona decide si lo hace vigente. Si la IA no encuentra nada que cambiar, la regla queda igual y conviene juzgar más pruebas.
 
 ## Ejemplo
 
