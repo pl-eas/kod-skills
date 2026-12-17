@@ -40,9 +40,11 @@ Cada área trae una **guía base** (cómo trabajar bien en esa área aunque no h
 - Solo datos reales: nada de montos, plazos, casos o promesas inventadas.
 - Las decisiones de precio, dinero, contratos y personas las toma una persona del equipo.
 
+**Con KOD conectado por MCP:** no hace falta instalar nada. KOD muestra la ficha que corresponde a cada pedido (herramienta `find_guides`) y la lee de `guides.json`, que junta todas las fichas.
+
 ## Contribuir
 
-Abre un pull request con una ficha nueva dentro de `<área>/skills/<nombre>/SKILL.md`. Sigue el formato de las fichas de `ventas`: cuándo se usa, pasos, un ejemplo y lo que no se hace nunca. Escribe desde los métodos originales y en tus palabras.
+Abre un pull request con una ficha nueva dentro de `<área>/skills/<nombre>/SKILL.md`. Sigue el formato de las fichas de `ventas`: cuándo se usa, pasos, un ejemplo y lo que no se hace nunca. Escribe desde los métodos originales y en tus palabras. Después corre `node scripts/build-guides.mjs` para poner al día `guides.json` (la revisión del pull request lo comprueba).
 
 ## Licencia
 
