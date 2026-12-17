@@ -1,0 +1,20 @@
+name: guides.json
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # KOD lee guides.json para mostrar cada ficha a las IA conectadas; tiene que coincidir con las fichas.
+      - run: node scripts/build-guides.mjs --check
