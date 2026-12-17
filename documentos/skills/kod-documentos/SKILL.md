@@ -49,6 +49,16 @@ La respuesta trae `documentId`. Para corregir el mismo documento, manda el conte
 
 Cada versión queda esperando aprobación de una persona en KOD. Con `get_document_status` y el `documentId` ves si está aprobada o si pidieron cambios, con la nota de qué cambiar: aplica esos cambios y manda la versión siguiente. Tú no apruebas: aprueba una persona. Las versiones aprobadas antes quedan en el historial con su fecha; treinta días después de aprobar, KOD borra los borradores intermedios.
 
+## Probar y enseñar una regla
+
+Solo cuando la persona lo pide («probá el procedimiento con un caso», «subí estos ejemplos»):
+
+- `get_document_rules` trae, con cada regla, `examples` (documentos que la gente aprobó: escribe como ellos) y `avoid` (por qué descartaron otros: no lo repitas).
+- Para probar una regla con un caso, escribe tú el documento siguiendo la regla y mándalo con `test_document_rule` (`code`, `request` con el caso, `content` con el documento). KOD lo revisa contra la regla y lo deja en el historial de pruebas, sin créditos. Si la persona prefiere que lo escriba KOD, manda solo `request` (y `model` si eligió una IA).
+- Si la persona ya dijo si está bien o mal, agrega `verdict` (`approve` o `discard`) y en `note` por qué. Así se cargan muchos ejemplos buenos y malos: hasta 100 casos por regla.
+- Con `list_document_rule_tests` ves el historial. Una persona aprueba o descarta con `decide_document_rule_test`; tú no decides por ella.
+- Con al menos 10 pruebas juzgadas, `improve_document_rule` reescribe la regla a partir de ellas y la guarda como borrador. Después `test_document_rule` con `version` y `rerun: true` muestra si el borrador sale mejor; la persona decide si lo hace vigente.
+
 ## Ejemplo
 
 Pedido: «Arma para el cliente una revisión del catálogo de grabado láser con los tramos activos y lo que hay que confirmar».
