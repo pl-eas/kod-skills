@@ -53,6 +53,11 @@
       "name": "kod-documentos",
       "source": "./documentos",
       "description": "Documentos para clientes con el diseño de tu espacio en KOD: membrete, logo, colores, encabezado y pie."
+    },
+    {
+      "name": "kod-apps",
+      "source": "./apps",
+      "description": "Para quienes construyen apps web: microinteracciones que se sienten rápidas y una auditoría de ciberseguridad que se corre en cada entrega."
     }
   ]
 }
