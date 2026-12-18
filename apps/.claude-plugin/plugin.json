@@ -1,0 +1,9 @@
+{
+  "name": "kod-apps",
+  "description": "Para quienes construyen apps web: microinteracciones que se sienten rápidas y una auditoría de ciberseguridad que se corre en cada entrega.",
+  "version": "0.1.0",
+  "author": {
+    "name": "PL E.A.S."
+  },
+  "license": "MIT"
+}
