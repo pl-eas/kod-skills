@@ -23,7 +23,7 @@ Confirma con la persona estas cuatro cosas. Si falta una, para y pregunta; no em
 - **Solo apps propias y con autorización escrita** del dueño del producto. Nunca contra apps, cuentas o servidores de terceros, aunque estén integrados (pasarelas de pago, proveedores de correo, nubes). Ahí solo se prueba tu propio código que los usa.
 - **Primero en un entorno de prueba** (preview o staging) con datos inventados. En producción, con el sí de la persona, solo pruebas de lectura con cuentas de prueba propias; nunca pruebas que borran, cobran, envían correos a clientes o cargan el servidor.
 - **Nada de denegación de servicio.** Las pruebas de fuerza bruta y de concurrencia usan pocas decenas de pedidos, no miles.
-- **Cuentas de prueba:** al menos dos espacios (A y B), y en cada uno un dueño, un miembro sin permisos y alguien de afuera sin cuenta.
+- **Cuentas de prueba:** al menos dos espacios (A y B), y en cada uno un dueño, un miembro sin permisos y alguien de afuera sin cuenta. Si la app no tiene espacios, usa dos usuarios que no comparten datos.
 - **Archivos de prueba inofensivos.** Para probar subidas se usan archivos marcador que solo imprimen un texto, nunca un webshell que funcione ni malware real.
 - **Si aparecen datos reales de otra persona, se para,** se anota qué se vio sin copiarlo y se avisa al responsable el mismo día.
 - Ninguna clave, contraseña ni dato de cliente va al informe. Se describe dónde está, no qué dice.
@@ -86,7 +86,7 @@ Confirma con la persona estas cuatro cosas. Si falta una, para y pregunta; no em
 ### 9. Un script en el perfil o un archivo disfrazado de foto
 - **Intentas:** guardar código que se ejecute cuando otro lo vea.
 - **Texto:** en nombre, empresa, bio, notas, nombre de archivo y cualquier campo que otro vea (incluido el equipo interno y los correos y PDF que se generan), guarda `<script>alert('xss-prueba')</script>`, `"><img src=x onerror=alert(1)>` y `javascript:alert(1)` en campos de enlace.
-- **Archivos:** sube como "foto de perfil" un archivo marcador con doble extensión (`prueba.php.jpg`), un SVG con un `<script>`, un HTML renombrado a `.png`, un archivo cuyo tipo declarado no coincide con su contenido, un nombre con `../`, y una imagen enorme (por ejemplo 20000 x 20000 px).
+- **Archivos:** sube como "foto de perfil" un archivo marcador con doble extensión (`prueba.php.jpg`), un SVG con un `<script>`, un HTML renombrado a `.png`, un archivo cuyo tipo declarado no coincide con su contenido, un nombre con `../`, y una imagen enorme (por ejemplo 20000 x 20000 px, una sola vez y solo en el entorno de prueba).
 - **Debe pasar:** el texto se muestra tal cual, sin ejecutarse, en la app, en los correos y en los PDF. Los archivos que no son imágenes reales se rechazan; las imágenes se vuelven a codificar; nada subido se ejecuta ni se sirve como HTML desde el dominio de la app.
 - **Se arregla:** escapar siempre al mostrar (no usar `dangerouslySetInnerHTML` ni equivalentes con datos de usuarios); revisar el tipo real del archivo por su contenido; volver a codificar imágenes; servir lo subido desde otro dominio o con `Content-Disposition: attachment` y `X-Content-Type-Options: nosniff`; SVG solo saneado o convertido; límites de tamaño y de píxeles.
 
