@@ -18,8 +18,9 @@ Las hace [KOD](https://usekod.com), y sirven igual aunque no uses KOD.
 | [Legales](legales/) | Contratos y temas legales, siempre con revisión de un profesional. Próximamente. |
 | [Sitios web](sitios/) | Armar la estructura de un sitio web en KOD: tipos de contenido, campos y reglas, sin empezar de cero. |
 | [Documentos](documentos/) | Informes, revisiones, procedimientos y cartas para clientes con el diseño de tu espacio en KOD: membrete, logo y colores. |
+| [Apps y desarrollo](apps/) | Para quienes construyen apps: microinteracciones claras y una auditoría de ciberseguridad que se corre en cada entrega. |
 
-Cada área trae una **guía base** (cómo trabajar bien en esa área aunque no haya una ficha puntual) y sus **fichas**, una por situación concreta.
+Casi todas las áreas traen una **guía base** (cómo trabajar bien en esa área aunque no haya una ficha puntual), y varias ya traen **fichas**, una por situación concreta.
 
 ## Cómo se usan
 
@@ -32,7 +33,7 @@ Cada área trae una **guía base** (cómo trabajar bien en esa área aunque no h
 
 **ChatGPT u otro agente:** copia el texto de un `SKILL.md` en las instrucciones del agente o del proyecto.
 
-**KOD:** Kody usa estas fichas dentro de las propuestas. Se activan en Ajustes › IA y Kody › Habilidades.
+**KOD:** Kody usa estas fichas dentro de las propuestas (menos las de Apps y desarrollo, que son para quien construye). Se activan en Ajustes › IA y Kody › Habilidades.
 
 ## Reglas de todas las fichas
 
@@ -40,7 +41,7 @@ Cada área trae una **guía base** (cómo trabajar bien en esa área aunque no h
 - Solo datos reales: nada de montos, plazos, casos o promesas inventadas.
 - Las decisiones de precio, dinero, contratos y personas las toma una persona del equipo.
 
-**Con KOD conectado por MCP:** no hace falta instalar nada. KOD muestra la ficha que corresponde a cada pedido (herramienta `find_guides`) y la lee de `guides.json`, que junta todas las fichas.
+**Con KOD conectado por MCP:** no hace falta instalar nada. KOD muestra la ficha que corresponde a cada pedido (herramienta `find_guides`) y la lee de `guides.json`, que junta todas las fichas menos las de Apps y desarrollo.
 
 ## Contribuir
 

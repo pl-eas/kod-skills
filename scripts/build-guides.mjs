@@ -26,8 +26,12 @@ function frontmatter(text) {
   return { data, body: text.slice(match[0].length).trim() };
 }
 
+// Áreas para quien construye apps, no para atender clientes: no se ofrecen a las IA conectadas a KOD.
+const notGuides = new Set(['apps']);
+
 const guides = [];
 for (const area of readdirSync(root).sort()) {
+  if (notGuides.has(area)) continue;
   const skillsDir = join(root, area, 'skills');
   if (!existsSync(skillsDir) || !statSync(skillsDir).isDirectory()) continue;
   for (const name of readdirSync(skillsDir).sort()) {
