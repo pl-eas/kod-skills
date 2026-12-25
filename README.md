@@ -33,7 +33,7 @@ Cada área trae una **guía base** (cómo trabajar bien en esa área aunque no h
 
 **ChatGPT u otro agente:** copia el texto de un `SKILL.md` en las instrucciones del agente o del proyecto.
 
-**KOD:** Kody usa estas fichas dentro de las propuestas. Se activan en Ajustes › IA y Kody › Habilidades.
+**KOD:** Kody usa estas fichas dentro de las propuestas (menos las de Apps y desarrollo, que son para quien construye). Se activan en Ajustes › IA y Kody › Habilidades.
 
 ## Reglas de todas las fichas
 
@@ -41,7 +41,7 @@ Cada área trae una **guía base** (cómo trabajar bien en esa área aunque no h
 - Solo datos reales: nada de montos, plazos, casos o promesas inventadas.
 - Las decisiones de precio, dinero, contratos y personas las toma una persona del equipo.
 
-**Con KOD conectado por MCP:** no hace falta instalar nada. KOD muestra la ficha que corresponde a cada pedido (herramienta `find_guides`) y la lee de `guides.json`, que junta todas las fichas.
+**Con KOD conectado por MCP:** no hace falta instalar nada. KOD muestra la ficha que corresponde a cada pedido (herramienta `find_guides`) y la lee de `guides.json`, que junta todas las fichas menos las de Apps y desarrollo.
 
 ## Contribuir
 

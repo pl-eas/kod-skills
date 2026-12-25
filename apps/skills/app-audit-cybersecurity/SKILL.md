@@ -7,10 +7,21 @@ description: Auditar la seguridad de una app web propia con una lista fija de pr
 
 Una lista de pruebas que se corre siempre igual, para encontrar los agujeros antes que otro. Cada prueba dice qué intentas, cómo probarlo, qué debería pasar y cómo se arregla si falla.
 
-## Reglas antes de empezar
+## Antes de la primera prueba: preguntar y parar
+
+Confirma con la persona estas cuatro cosas. Si falta una, para y pregunta; no empieces "mientras tanto".
+
+1. **La URL y de quién es:** que la app es suya o que tiene autorización escrita.
+2. **El entorno:** que la base de datos, los pagos, el correo y la facturación conectados sean de prueba. Un preview muchas veces usa la base o las claves de producción: míralo en las variables del entorno, no lo supongas. Si no puedes comprobarlo, corre solo las pruebas de lectura y anota las demás como no corridas.
+3. **Las cuentas de prueba** (abajo) y con qué datos inventados.
+4. **Qué pruebas aprueba.** En producción, ninguna sin un sí explícito para esa prueba.
+
+**Orden:** de la 1 a la 6, de la 8 a la 11, después la 7 (bloquea cuentas) y al final la 12 (busca el rastro de las demás). Entrega el informe. Los "Se arregla" son propuestas para el informe: no cambies código, claves ni datos reales si la persona no lo pide. Cuando algo se arregle, repite esa prueba. Al terminar, borra los archivos, cuentas y datos de prueba.
+
+## Reglas
 
 - **Solo apps propias y con autorización escrita** del dueño del producto. Nunca contra apps, cuentas o servidores de terceros, aunque estén integrados (pasarelas de pago, proveedores de correo, nubes). Ahí solo se prueba tu propio código que los usa.
-- **Primero en un entorno de prueba** (preview o staging) con datos inventados. En producción solo pruebas de lectura con cuentas de prueba propias, nunca pruebas que borran, cobran, envían correos a clientes o cargan el servidor.
+- **Primero en un entorno de prueba** (preview o staging) con datos inventados. En producción, con el sí de la persona, solo pruebas de lectura con cuentas de prueba propias; nunca pruebas que borran, cobran, envían correos a clientes o cargan el servidor.
 - **Nada de denegación de servicio.** Las pruebas de fuerza bruta y de concurrencia usan pocas decenas de pedidos, no miles.
 - **Cuentas de prueba:** al menos dos espacios (A y B), y en cada uno un dueño, un miembro sin permisos y alguien de afuera sin cuenta.
 - **Archivos de prueba inofensivos.** Para probar subidas se usan archivos marcador que solo imprimen un texto, nunca un webshell que funcione ni malware real.
@@ -23,17 +34,19 @@ Una lista de pruebas que se corre siempre igual, para encontrar los agujeros ant
 - **Intentas:** con la cuenta del espacio A, abrir una factura, propuesta, archivo o contacto del espacio B cambiando el ID en la URL, en la API, en las exportaciones y en los enlaces de descarga de archivos.
 - **Cómo:** copia IDs reales de B (con la cuenta de B) y pruébalos con la de A en cada ruta: página, API REST, acciones del servidor, herramientas MCP, descargas, vistas previas, PDF. Prueba también IDs consecutivos (`1001`, `1002`) y enlaces públicos vencidos o revocados.
 - **Debe pasar:** 404 o "no existe", igual que si el ID no existiera. Nunca 403 con el nombre del registro, nunca los datos.
+- **También escribir:** editar, borrar y crear sobre registros de B hechos para la prueba. El registro de B queda igual.
 - **Se arregla:** cada consulta filtra por el espacio y el permiso de quien pide, en el servidor. IDs no adivinables (UUID o aleatorios) ayudan, pero no reemplazan la verificación.
 
-### 2. Registrarse o subir a admin
-- **Intentas:** volverte administrador sin que nadie te lo dé.
+### 2. Hacer de admin sin serlo
+- **Intentas:** volverte administrador, o hacer lo que hace uno, sin que nadie te lo dé.
 - **Cómo:** al registrarte, al editar tu perfil y al aceptar una invitación, agrega campos que el formulario no tiene: `role: "admin"`, `isAdmin: true`, `tenantId`, `plan`, `permissions`. Reutiliza una invitación ya aceptada, acepta una invitación enviada a otro correo, cambia tu correo a uno del dominio de la empresa sin verificarlo.
-- **Debe pasar:** el servidor ignora los campos que no espera, la invitación sirve una sola vez y solo para el correo invitado, y ningún privilegio depende de un correo que no esté verificado.
+- **Con el miembro sin permisos:** llama directo a las rutas y acciones de administrador (ver facturas, exportar, invitar, cambiar roles, borrar, cambiar ajustes) por pantalla y por API, aunque el botón no se vea.
+- **Debe pasar:** el servidor niega cada acción que ese rol no tiene, ignora los campos que no espera, la invitación sirve una sola vez y solo para el correo invitado, y ningún privilegio depende de un correo que no esté verificado.
 - **Se arregla:** lista cerrada de campos aceptados por cada formulario (validación con esquema); el rol solo lo cambia quien ya tiene permiso para cambiarlo; los permisos se calculan en el servidor.
 
 ### 3. Contraseñas por defecto y claves expuestas
-- **Intentas:** entrar con `admin/admin`, `admin/123456` o la contraseña de ejemplo de la documentación en cada panel (app, base de datos, Redis, colas, paneles de proveedores).
-- **Claves en el código:** busca secretos en todo el historial de Git, no solo en la última versión (`gitleaks detect` o `trufflehog git file://.`). Revisa que `.env` y sus variantes estén en `.gitignore` y nunca se hayan subido.
+- **Intentas:** entrar con `admin/admin`, `admin/123456` o la contraseña de ejemplo de la documentación en los paneles que tú alojas (app, base de datos, Redis, colas). En las consolas de proveedores no se intenta entrar: se revisa con el dueño que haya segundo factor y ninguna cuenta compartida.
+- **Claves en el código:** busca secretos en todo el historial de Git, no solo en la última versión (`gitleaks git --redact -v`; en versiones viejas, `gitleaks detect --redact -v`). `--redact` importa: sin él la clave sale en pantalla y queda en el chat. TruffleHog prueba cada clave contra el proveedor real; si lo usas, siempre con `--no-verification` y sin pegar su salida. Revisa que `.env` y sus variantes estén en `.gitignore` y nunca se hayan subido.
 - **Claves en el navegador:** abre el sitio, mira el código que baja al navegador y busca claves de servidor. En Next.js, nada secreto empieza con `NEXT_PUBLIC_`. Revisa también los source maps públicos.
 - **Archivos servidos por error:** pide `/.env`, `/.git/config`, `/backup.sql`, `/config.json`, rutas de depuración y paneles internos sin sesión.
 - **Debe pasar:** ninguna clave en el repositorio ni en el navegador, ningún panel con contraseña por defecto, esas rutas dan 404.
@@ -79,7 +92,7 @@ Una lista de pruebas que se corre siempre igual, para encontrar los agujeros ant
 
 ### 10. Inyección SQL y parientes
 - **Intentas:** que un texto se ejecute como consulta o como comando.
-- **Cómo:** en buscadores, filtros, orden (`sort=`), paginación y cualquier parámetro de la API, prueba `'`, `' OR '1'='1`, `1;--`, `%` y `_` (en búsquedas con `LIKE`). Si el servidor descarga URLs (importar desde un enlace, vista previa de enlaces, webhooks salientes), prueba `http://localhost`, `http://169.254.169.254` y direcciones internas (SSRF).
+- **Cómo:** en buscadores, filtros, orden (`sort=`), paginación y cualquier parámetro de la API, prueba `'`, `' OR '1'='1`, `1;--`, `%` y `_` (en búsquedas con `LIKE`). Solo en parámetros de lectura: en uno que borra o edita, `OR '1'='1` puede tocar todas las filas. Si el servidor descarga URLs (importar desde un enlace, vista previa de enlaces, webhooks salientes), prueba si llega a una dirección interna (SSRF): primero un servidor marcador tuyo en `http://localhost`, después `http://169.254.169.254/`. Si contesta, ya está probado: para ahí y no pidas la ruta de credenciales.
 - **Debe pasar:** el texto se busca como texto; un error no muestra la consulta ni la traza; el servidor no descarga direcciones internas.
 - **Se arregla:** consultas siempre con parámetros (el ORM o `sql` con marcadores, nunca texto concatenado), lista cerrada de columnas para ordenar, mensajes de error genéricos hacia afuera, bloqueo de IPs privadas y de metadatos en todo lo que descarga URLs.
 
@@ -114,10 +127,15 @@ Además de las doce, revisa en cada auditoría:
 
 ## Informe
 
-Una fila por hallazgo:
+Primero, el resumen: doce filas, una por prueba, más las que suman.
 
-| Prueba | Dónde (pantalla o ruta) | Qué pasó | Qué debería pasar | Severidad | Arreglo propuesto |
-| --- | --- | --- | --- | --- | --- |
+| Prueba | Resultado (aprobada, falla o no corrida) | Qué se probó, o por qué no se corrió |
+| --- | --- | --- |
+
+Después, una fila por hallazgo:
+
+| Prueba | Dónde (pantalla o ruta) | Cómo repetirlo | Qué pasó | Qué debería pasar | Severidad | Arreglo propuesto |
+| --- | --- | --- | --- | --- | --- | --- |
 
 Severidad:
 - **Crítica:** acceso a datos de otro cliente, cobrar sin pagar, volverse admin, ejecutar código en el servidor. Se arregla antes de cualquier otra cosa y se avisa al responsable el mismo día.
@@ -125,7 +143,7 @@ Severidad:
 - **Media:** falta un encabezado, enumeración de cuentas, registros incompletos.
 - **Baja:** mejoras sin riesgo directo.
 
-Al final del informe: qué pruebas se corrieron, en qué entorno, con qué versión, cuáles se saltaron y por qué. Una prueba que no se corrió no se da por aprobada.
+Al final: en qué entorno, con qué versión y con qué cuentas. El trabajo está completo cuando las doce filas tienen resultado. Una prueba que no se corrió no se da por aprobada.
 
 ## Lo que nunca se hace
 
@@ -142,4 +160,4 @@ Auditoría antes de lanzar un módulo de cupones en el entorno de prueba, con lo
 - Prueba 6: 30 pedidos simultáneos canjean el cupón `PRUEBA-UNICO`. Se aplicaron 3. Severidad crítica. Arreglo: actualización condicional del cupón en la base de datos y clave de idempotencia por pedido. Tras el arreglo se repite: 1 aplicado, 29 "ya usado".
 - Prueba 4: cambiar `discount` a `100` en el pedido da el producto gratis. Severidad crítica. Arreglo: el descuento sale del cupón guardado, no del pedido.
 - Prueba 12: los 29 canjes rechazados no quedaron registrados. Severidad media. Arreglo: registrar cada canje rechazado y alertar si un mismo cupón recibe más de 10 intentos en un minuto.
-- Pruebas 1, 2, 3, 5, 7, 8, 9 y 10: sin hallazgos. Prueba 11 saltada (el módulo no agrega datos nuevos a respaldar), anotado en el informe.
+- Pruebas 1, 2, 3, 5, 7, 8, 9 y 10: sin hallazgos. Prueba 11 no corrida: sin acceso a la consola de respaldos. Queda anotada como pendiente, no como aprobada.
