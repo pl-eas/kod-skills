@@ -27,7 +27,7 @@ Una microinteracción es la respuesta pequeña que la app da a lo que hace la pe
 
 - Si dudas, 200 ms. Más de 300 ms en algo que la persona usa a diario se siente lento.
 - Un rebote leve (curva que pasa un poco de 1) solo en confirmaciones chicas: el check que aparece, el número que crece. Nunca en paneles ni texto.
-- Anima solo `transform` y `opacity`. Animar alto, ancho o márgenes hace saltar la página; si hace falta, que sea corto y en una sola pieza.
+- Para mover, agrandar o hacer aparecer algo, anima solo `transform` y `opacity`; un cambio corto de color, como el tinte de una fila, también vale. Animar alto, ancho o márgenes hace saltar la página; si hace falta, que sea corto y en una sola pieza.
 
 ## Patrones
 
@@ -35,7 +35,7 @@ Una microinteracción es la respuesta pequeña que la app da a lo que hace la pe
 - Al cambiar un campo o un selector: un indicador pequeño junto a ese control ("Guardando…" o un spinner de 14 px), luego un check con "Guardado" y un tinte breve en la fila.
 - Sin avisos flotantes para guardados de rutina. Un aviso flotante solo si trae Deshacer o si el resultado quedó fuera de la vista.
 - Si falla: un selector o un interruptor vuelve al valor anterior; un campo de texto conserva lo que la persona escribió. En los dos casos el error aparece junto al control, se anuncia y hay un Reintentar.
-- Para lectores de pantalla, el estado se anuncia en una región `aria-live="polite"` (texto oculto "Guardado").
+- Para lectores de pantalla, el estado se anuncia en una región `aria-live="polite"` que ya está en la página, vacía, antes de guardar (texto oculto "Guardado").
 
 ### Presionar y abrir
 - Los botones actúan al soltar: si la persona arrastra el dedo o el puntero fuera antes de soltar, no pasa nada. Es su cancelar.
@@ -91,10 +91,10 @@ Cada gesto (mantener, deslizar, arrastrar) tiene también un botón o una opció
 ## Cómo revisarlo
 
 1. Recorre la pantalla con mouse, con teclado (Tab, Enter, Espacio, Esc) y en un teléfono de 390 px de ancho.
-2. Graba un video corto o mira cuadro a cuadro: cada acción tiene respuesta visible en menos de 100 ms.
+2. Graba un video corto o mira cuadro a cuadro: cada acción tiene respuesta visible en menos de 100 ms (el control presionado o el valor nuevo; el indicador de carga espera a los 300 ms).
 3. Repite con movimiento reducido (en Playwright: `page.emulateMedia({ reducedMotion: 'reduce' })`) y comprueba que ningún estado desaparece.
 4. Mide la respuesta a la interacción (INP) en la pantalla: menos de 200 ms.
-5. Con un lector de pantalla, confirma que "Guardando" y "Guardado" se anuncian y que el foco vuelve a donde estaba al cerrar un menú o un panel.
+5. Con un lector de pantalla, confirma que "Guardado" y los errores se anuncian (y "Guardando" si tarda) y que el foco vuelve a donde estaba al cerrar un menú o un panel.
 6. Anota cada hallazgo como: pantalla, acción, qué pasa hoy, qué debería pasar, severidad (bloquea, molesta, detalle).
 7. Lo que no puedas probar (lector de pantalla, teléfono real, INP) va en la lista como "no probado", nunca como aprobado.
 

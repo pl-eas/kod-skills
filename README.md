@@ -20,7 +20,7 @@ Las hace [KOD](https://usekod.com), y sirven igual aunque no uses KOD.
 | [Documentos](documentos/) | Informes, revisiones, procedimientos y cartas para clientes con el diseño de tu espacio en KOD: membrete, logo y colores. |
 | [Apps y desarrollo](apps/) | Para quienes construyen apps: microinteracciones claras y una auditoría de ciberseguridad que se corre en cada entrega. |
 
-Casi todas las áreas traen una **guía base** (cómo trabajar bien en esa área aunque no haya una ficha puntual), y todas traen sus **fichas**, una por situación concreta.
+Casi todas las áreas traen una **guía base** (cómo trabajar bien en esa área aunque no haya una ficha puntual), y varias ya traen **fichas**, una por situación concreta.
 
 ## Cómo se usan
 
