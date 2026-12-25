@@ -90,7 +90,7 @@ Cada gesto (mantener, deslizar, arrastrar) tiene también un botón o una opció
 
 ## Cómo revisarlo
 
-1. Recorre la pantalla con mouse, con teclado (Tab, Enter, Espacio, Esc) y en un teléfono de 390 px de ancho.
+1. Usa un entorno de prueba con datos inventados. Si solo hay producción, o no puedes comprobar cuál es, no guardes, borres, cobres, envíes ni emitas nada sin el sí de la persona: revisa esos casos en el código. Recorre la pantalla con mouse, con teclado (Tab, Enter, Espacio, Esc) y en un teléfono de 390 px de ancho.
 2. Graba un video corto o mira cuadro a cuadro: cada acción tiene respuesta visible en menos de 100 ms (el control presionado o el valor nuevo; el indicador de carga espera a los 300 ms).
 3. Repite con movimiento reducido (en Playwright: `page.emulateMedia({ reducedMotion: 'reduce' })`) y comprueba que ningún estado desaparece.
 4. Mide la respuesta a la interacción (INP) en la pantalla: menos de 200 ms.
