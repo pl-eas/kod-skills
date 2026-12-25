@@ -61,7 +61,7 @@ Confirma con la persona estas cuatro cosas. Si falta una, para y pregunta; no em
 ### 5. Webhook de pago falso
 - **Intentas:** marcar una factura como pagada sin pagar.
 - **Cómo:** primero manda un aviso válido con el modo de prueba de la pasarela y confirma que se acepta; si no, un rechazo no prueba nada. Después, avisos de "pago aprobado" armados a mano: sin firma, con firma inventada y con una firma vieja reenviada (repetición). Por último, con firma válida, hecha con el secreto de prueba del webhook y sin mostrarlo: otro monto, otra moneda, un ID de pedido que no existe y el mismo aviso dos veces. Sin firma válida estos últimos se rechazan por la firma y no prueban el monto. Si no puedes firmarlos, anota esa parte como no corrida.
-- **Debe pasar:** se rechaza todo lo que no tiene firma válida y reciente. Aun con firma válida, el pago solo se acepta si el monto y la moneda coinciden con lo que se esperaba. Recibir el mismo aviso dos veces no registra dos pagos.
+- **Debe pasar:** se rechaza todo lo que no tiene firma válida y reciente. Aun con firma válida, el pago solo se acepta si el monto y la moneda coinciden con lo que se esperaba. Recibir el mismo aviso dos veces no registra dos pagos. Con un pedido que no existe no se registra ningún pago. Lo que cuenta es lo que quedó registrado, no el código de respuesta: contestar 200 a un aviso firmado sin registrar el pago no es falla.
 - **Se arregla:** verificar la firma con el secreto de la pasarela y la marca de tiempo; consultar el estado del pago a la API de la pasarela antes de darlo por bueno; guardar el ID del evento para ignorar repetidos. Si la pasarela no firma una marca de tiempo, la repetición se frena con el ID del evento y la consulta a su API.
 
 ### 6. El mismo cupón cien veces a la vez
@@ -159,5 +159,5 @@ Auditoría antes de lanzar un módulo de cupones en el entorno de prueba, con lo
 
 - Prueba 6: 30 pedidos simultáneos canjean el cupón `PRUEBA-UNICO`. Se aplicaron 3. Severidad crítica. Arreglo: actualización condicional del cupón en la base de datos y clave de idempotencia por pedido. Tras el arreglo se repite: 1 aplicado, 29 "ya usado".
 - Prueba 4: cambiar `discount` a `100` en el pedido da el producto gratis. Severidad crítica. Arreglo: el descuento sale del cupón guardado, no del pedido.
-- Prueba 12: los 29 canjes rechazados no quedaron registrados. Severidad media. Arreglo: registrar cada canje rechazado y alertar si un mismo cupón recibe más de 10 intentos en un minuto.
+- Prueba 12: los 27 canjes rechazados de la primera corrida no quedaron registrados. Severidad media. Arreglo: registrar cada canje rechazado y alertar si un mismo cupón recibe más de 10 intentos en un minuto.
 - Pruebas 1, 2, 3, 5, 7, 8, 9 y 10: sin hallazgos. Prueba 11 no corrida: sin acceso a la consola de respaldos. Queda anotada como pendiente, no como aprobada.
